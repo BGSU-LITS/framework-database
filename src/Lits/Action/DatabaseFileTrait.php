@@ -9,6 +9,7 @@ use PhpOffice\PhpSpreadsheet\Cell\DataType;
 use PhpOffice\PhpSpreadsheet\IOFactory;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Exception as WriterException;
+use Psr\Container\ContainerInterface;
 use Slim\Exception\HttpInternalServerErrorException;
 use Slim\Http\Response;
 use Slim\Http\ServerRequest;
@@ -57,6 +58,10 @@ trait DatabaseFileTrait
         );
     }
 
+    /**
+     * @template TContainer of ContainerInterface|null
+     * @param RouteCollectorProxy<TContainer> $router
+     */
     public static function addFileRoutes(
         RouteCollectorProxy $router,
         string $path,
